@@ -1,0 +1,122 @@
+{
+  "title": "雾港对弈",
+  "health": 18,
+  "roundLimit": 10,
+  "handSize": 5,
+  "scenes": [
+    {
+      "name": "浅湾",
+      "seed": 1183,
+      "tide": 0
+    },
+    {
+      "name": "白礁",
+      "seed": 2071,
+      "tide": 1
+    },
+    {
+      "name": "远岬",
+      "seed": 6197,
+      "tide": 2
+    }
+  ],
+  "deck": [
+    "sail",
+    "wall",
+    "beam",
+    "bell",
+    "oar",
+    "oar",
+    "kite",
+    "sail",
+    "star",
+    "reef",
+    "wall",
+    "fog",
+    "bell",
+    "rain",
+    "beam"
+  ],
+  "cards": {
+    "sail": {
+      "name": "逐浪",
+      "cost": 1,
+      "a": 2,
+      "b": 0,
+      "art": "sail",
+      "text": "施压 2。第二张打出时再加 2。"
+    },
+    "wall": {
+      "name": "石堤",
+      "cost": 1,
+      "a": 0,
+      "b": 3,
+      "art": "wall",
+      "text": "获得 3 点屏障。"
+    },
+    "beam": {
+      "name": "聚光",
+      "cost": 3,
+      "a": 6,
+      "b": 0,
+      "art": "beam",
+      "text": "施压 6。消耗整轮基础能量。"
+    },
+    "bell": {
+      "name": "潮钟",
+      "cost": 1,
+      "a": 0,
+      "b": 1,
+      "art": "bell",
+      "text": "屏障 1。下一张牌的施压增加 3。"
+    },
+    "rain": {
+      "name": "春雨",
+      "cost": 2,
+      "a": 0,
+      "b": 1,
+      "art": "rain",
+      "text": "屏障 1。结算前恢复 3 灯火。"
+    },
+    "oar": {
+      "name": "双桨",
+      "cost": 2,
+      "a": 3,
+      "b": 2,
+      "art": "oar",
+      "text": "施压 3，获得 2 点屏障。"
+    },
+    "kite": {
+      "name": "风筝",
+      "cost": 0,
+      "a": 1,
+      "b": 0,
+      "art": "kite",
+      "text": "施压 1。下轮额外获得 1 能量。"
+    },
+    "fog": {
+      "name": "雾帘",
+      "cost": 2,
+      "a": 0,
+      "b": 5,
+      "art": "fog",
+      "text": "获得 5 点屏障。"
+    },
+    "star": {
+      "name": "星潮",
+      "cost": 2,
+      "a": 3,
+      "b": 0,
+      "art": "star",
+      "text": "施压 3。若前一张提供屏障，再加 2。"
+    },
+    "reef": {
+      "name": "暗礁",
+      "cost": 1,
+      "a": 1,
+      "b": 1,
+      "art": "reef",
+      "text": "施压 1，屏障 1。退潮时屏障再加 2。"
+    }
+  }
+}

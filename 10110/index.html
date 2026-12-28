@@ -1,0 +1,362 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾港对弈 · 灯塔守望者</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09242d;color:#fff5de;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;--ivory:#fff5de;--gold:#ffd08a;--muted:#adc8c8;--border:#41616a;--teal:#87dbce}
+main{max-width:1180px;padding:0 4vw 50px;margin:auto}header,.row,nav,.powers,.state,.tools,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{padding:22px 0}header b{font-family:"Songti SC",serif;font-size:28px;letter-spacing:3px}small{font-size:13px;color:var(--muted)}header small{margin-left:10px;font:12px ui-monospace,monospace;letter-spacing:2px}button,select{border:1px solid var(--border);color:var(--ivory);border-radius:8px;font:inherit;cursor:pointer;background:#14353f;padding:9px 15px;min-height:42px}button:hover:not(:disabled),select:hover{background:#24535e}button:disabled{opacity:.48;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#stage{isolation:isolate;position:relative;min-height:214px;border:1px solid #527078;border-radius:14px;overflow:hidden;background:#214051}#sea{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.state{padding:22px 3%;align-items:start;flex-wrap:nowrap;gap:6px}.team{width:31%;max-width:240px}.team.right{text-align:right}.team b{font-size:19px;letter-spacing:.5px}.team span{font-size:19px;color:var(--teal);font-weight:650}.right span{color:#ffbe97}.team small{color:#eae2c9}
+.track{background:#081d2b;border:1px solid #071e26;border-radius:9px;overflow:hidden;height:12px;margin:6px 0}.track i{display:block;height:100%;background:var(--teal);transition:width .3s}.right .track i{background:#ffa778;margin-left:auto}
+#weather{background:#0e2b35e8;color:var(--gold);border:1px solid #728588;border-radius:18px;padding:6px 16px;text-align:center;font-weight:600;white-space:nowrap}#omen{margin:38px auto 12px;text-align:center;width:fit-content;max-width:96%;background:#071d28ed;padding:10px 19px;border:1px solid #5e797b;border-radius:10px;font-size:14px}#omen strong{color:#ffc297}
+.powers{margin:19px 0 12px}.powers b{font-size:18px}.powers .line{height:1px;background:var(--border);flex:1}.powers span{color:var(--gold)}
+#hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;padding:4px 0 13px}
+.card{position:relative;background:#f5e8cb;text-align:left;color:#192e31;padding:8px;border:2px solid #f5e8cb;box-shadow:0 6px 0 #050e154f;border-radius:13px;display:flex;flex-direction:column;min-height:228px;transition:transform .16s,border-color .16s;overflow:hidden}
+.card:hover:not(:disabled){transform:translateY(-4px);background:#fff1d3;border-color:#fff9da}
+.card svg{width:100%;border-radius:7px;display:block}.card b{display:block;font-size:21px;letter-spacing:2px;margin:7px 5px 2px}.card .cost{position:absolute;left:12px;top:12px;width:31px;height:31px;display:grid;place-items:center;background:#0c303c;color:#fff;border-radius:50%;font:bold 18px system-ui;border:2px solid #ffedc1}
+.card p{margin:0 5px;font-size:14px;color:#394842;line-height:1.5}
+.card[aria-pressed=true]{border-color:#7ee4d1;background:#d9f6e9;transform:translateY(-5px);box-shadow:0 4px 0 #4fbda6}
+.order{position:absolute;right:10px;top:12px;border-radius:5px;padding:3px 8px;background:#083932;color:#e0fff7;font-size:13px}
+.playbar{border:1px solid var(--border);background:#123641;border-radius:12px;padding:16px 20px;margin-top:10px}
+#combo{font-weight:650;color:#ffdb9f;font-size:17px}#estimate{margin-top:4px;color:#e0e8dc;font-size:14px}#commit{background:#ffc681;color:#342918;border-color:#ffdbad;font-weight:bold;min-width:125px}#commit:hover:not(:disabled){background:#ffdeb3}
+#result{padding:14px 0;color:#bce5dc;min-height:50px}#result.over{color:var(--gold);font-size:20px;font-weight:bold}
+details{border-top:1px solid var(--border);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:#c5dcdb;max-width:74ch}
+#history{padding-left:25px}#history li{margin:10px 0}#export{font-size:13px}#logtools{margin-top:12px}#replay{font-size:14px;padding:12px;background:#14353d;border-radius:8px;color:#d9e5dc}dialog{background:#15353e;color:var(--ivory);border:1px solid #73959a;border-radius:15px;max-width:min(90vw,420px);padding:24px}dialog::backdrop{background:#021b21bb}dialog h2{margin-top:0}
+@media(max-width:800px){.card{min-height:208px}.card b{font-size:17px}.card p{font-size:13px}.playbar .tools{width:100%}#hand{gap:8px}#commit{flex:1}main{padding:0 15px 45px}}
+@media(max-width:660px){header{padding:14px 0}header small{display:none}header b{font-size:23px}header nav{gap:6px}button,select{font-size:14px;padding:8px 11px}.team{width:32%}.team b,.team span,.team small{font-size:13px}.state{padding:13px 10px}.team b{display:block}#weather{font-size:12px;padding:4px 8px}#stage{min-height:172px}#omen{font-size:13px;margin:28px auto 8px;padding:7px 10px}#hand{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 7px}.card{min-height:158px;padding:4px;border-radius:8px}.card .cost{font-size:13px;width:23px;height:23px;left:6px;top:6px}.card b{font-size:16px;margin:4px 3px 1px}.card p{font-size:12px;margin:0 3px}.order{font-size:10px;right:6px;top:6px;padding:2px 4px}.powers{gap:6px;margin:14px 0 9px}.powers b{font-size:15px}.powers small{font-size:12px}.playbar{padding:11px;margin-top:3px}#combo{font-size:15px}#estimate{font-size:13px}#result{font-size:14px}#hand .card:nth-child(4){grid-column:1 / 2}.tools{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.team span,.team small{text-shadow:0 1px 3px #001623}#stage:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#09232d55,transparent 60%)}.team b{font-family:"Songti SC",serif}
+@media(max-width:660px){.team span,.team small{background:#0b2a36e6;display:inline-block;padding:0 4px}.team span{border-radius:4px 0 0 4px}.team small{border-radius:0 4px 4px 0}.state{padding-bottom:8px}#omen{margin-top:34px}.card{min-height:165px}.card p{line-height:1.55}.card[aria-pressed=true]{transform:translateY(-2px)}}
+</style>
+<main><header><div><b>雾港对弈</b><small>THE TWO BEACONS</small></div>
+<nav><select id="scene" aria-label="海域"><option value="0">浅湾</option><option value="1">白礁</option><option value="2">远岬</option></select><button id="reset">重开</button><button id="help">规则</button></nav></header>
+<div id="stage">
+<svg id="sea" viewBox="0 0 1000 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#0a2836"/><stop offset=".38" stop-color="#2f5a68"/><stop offset=".7" stop-color="#de9272"/><stop offset="1" stop-color="#264359"/></linearGradient>
+<g id="tower"><path d="M-56 193L-34 166 -7 156 35 172 52 195Z" fill="#0e303a"/><path d="M-14 164L-8 96H8L14 164Z" fill="#f5d7a6"/><path d="M-10 114H10L12 127H-12ZM-13 141H13L14 154H-14Z" fill="#b65740"/><path d="M-14 95H14V101H-14ZM-15 81L0 69 15 81Z" fill="#0b2b38"/><rect x="-8" y="81" width="16" height="14" fill="#ffdc84"/><path d="M-11 81V96M11 81V96" stroke="#112d33" stroke-width="3"/></g></defs>
+<rect width="1000" height="230" fill="url(#dusk)"/>
+<circle cx="500" cy="152" r="67" fill="#f9d399"/><circle cx="500" cy="152" r="81" fill="none" stroke="#f9d399" opacity=".35"/>
+<path d="M0 140L87 116 160 135 320 163 381 135 460 169 599 147 658 122 781 157 953 109 1000 120V230H0Z" fill="#315369"/>
+<path d="M0 155L190 134 298 169 360 159 427 180 630 177 735 141 859 157 940 141 1000 164V230H0Z" fill="#193f51"/>
+<path d="M285 88L582 137 470 156ZM715 88L550 148 427 126Z" fill="#fff2be" opacity=".26"/>
+<use href="#tower" x="285"/><use href="#tower" x="715"/>
+<path d="M0 182Q140 195 310 180T617 179T1000 176V230H0Z" fill="#123f50"/>
+<path d="M0 201Q130 191 296 202T630 204T1000 199M147 215H300M742 219H950" stroke="#6a9fa3" fill="none" opacity=".6" stroke-width="2"/>
+<path d="M365 90q8 -4 16 5q6 -9 15 -7m202 -15q9 -6 15 3q8 -9 16 -6" fill="none" stroke="#142e3c" stroke-width="3"/>
+</svg>
+<div class="state"><div class="team"><b>青屿 · 你</b><div class="track"><i id="mbar"></i></div><span id="mine"></span><small> 灯火</small></div><div id="weather"></div><div class="team right"><b>赤岸 · 对手</b><div class="track"><i id="obar"></i></div><span id="other"></span><small> 灯火</small></div></div><div id="omen"></div></div>
+<div class="powers"><b>你的手牌</b><div class="line"></div><small>按顺序选 0–2 张</small><span id="power"></span></div>
+<div id="hand"></div>
+<div class="playbar row"><div><div id="combo"></div><div id="estimate"></div></div><div class="tools"><button id="undo">撤回</button><button id="clear">清空</button><button id="commit">结算本轮</button></div></div>
+<div id="result" aria-live="polite"></div>
+<details id="rules"><summary>如何守住灯塔</summary>
+<p>双方各有 18 点灯火。每轮抽满 5 张手牌，最多选择 2 张，按点击顺序组合。左上数字为能量消耗，基础能量 3，每轮重置。你可以不出牌直接结算。点击选中的牌可取消，撤回移除最后一张。每个海域有固定洗牌顺序，重开可复现对局。</p>
+<p>每轮先展示对手的计划。你确认后双方先恢复灯火，最多 18 点，再同时用屏障抵消对方的施压。超出屏障的部分扣除灯火。屏障不跨轮，风筝的能量加成只生效一轮。潮钟只增强下一张牌。暗礁在退潮轮获得额外屏障，每三轮依次为涨潮、平潮、退潮，不同海域起始潮位不同。</p>
+<p>两边都熄灭判平局。只剩一座亮着的灯塔则该方获胜。第 10 轮后若双方仍有灯火，点数高者取胜，同分平局。出过的牌进入弃牌堆，抽空牌库时重新洗入。你和对手的牌库独立。键盘按 1–5 选牌，退格撤回，回车确认（焦点在控件外时）。</p></details>
+<details id="log"><summary id="logtitle">回合记录</summary><div class="row" id="logtools"><button id="prev">上一轮</button><button id="next">下一轮</button><button id="export">导出战报</button></div><p id="replay"></p><ol id="history"></ol></details>
+<footer><small id="deck"></small><small>雾港图志　/　01183</small></footer></main>
+<dialog id="confirm"><h2>重新开局？</h2><p>当前手牌和回合记录将清空。可取消并先导出战报。</p><div class="row"><button id="cancel">继续本局</button><button id="new">确认开局</button></div></dialog>
+<script type="application/json" id="config">{
+  "title": "雾港对弈",
+  "health": 18,
+  "roundLimit": 10,
+  "handSize": 5,
+  "scenes": [
+    {
+      "name": "浅湾",
+      "seed": 1183,
+      "tide": 0
+    },
+    {
+      "name": "白礁",
+      "seed": 2071,
+      "tide": 1
+    },
+    {
+      "name": "远岬",
+      "seed": 6197,
+      "tide": 2
+    }
+  ],
+  "deck": [
+    "sail",
+    "wall",
+    "beam",
+    "bell",
+    "oar",
+    "oar",
+    "kite",
+    "sail",
+    "star",
+    "reef",
+    "wall",
+    "fog",
+    "bell",
+    "rain",
+    "beam"
+  ],
+  "cards": {
+    "sail": {
+      "name": "逐浪",
+      "cost": 1,
+      "a": 2,
+      "b": 0,
+      "art": "sail",
+      "text": "施压 2。第二张打出时再加 2。"
+    },
+    "wall": {
+      "name": "石堤",
+      "cost": 1,
+      "a": 0,
+      "b": 3,
+      "art": "wall",
+      "text": "获得 3 点屏障。"
+    },
+    "beam": {
+      "name": "聚光",
+      "cost": 3,
+      "a": 6,
+      "b": 0,
+      "art": "beam",
+      "text": "施压 6。消耗整轮基础能量。"
+    },
+    "bell": {
+      "name": "潮钟",
+      "cost": 1,
+      "a": 0,
+      "b": 1,
+      "art": "bell",
+      "text": "屏障 1。下一张牌的施压增加 3。"
+    },
+    "rain": {
+      "name": "春雨",
+      "cost": 2,
+      "a": 0,
+      "b": 1,
+      "art": "rain",
+      "text": "屏障 1。结算前恢复 3 灯火。"
+    },
+    "oar": {
+      "name": "双桨",
+      "cost": 2,
+      "a": 3,
+      "b": 2,
+      "art": "oar",
+      "text": "施压 3，获得 2 点屏障。"
+    },
+    "kite": {
+      "name": "风筝",
+      "cost": 0,
+      "a": 1,
+      "b": 0,
+      "art": "kite",
+      "text": "施压 1。下轮额外获得 1 能量。"
+    },
+    "fog": {
+      "name": "雾帘",
+      "cost": 2,
+      "a": 0,
+      "b": 5,
+      "art": "fog",
+      "text": "获得 5 点屏障。"
+    },
+    "star": {
+      "name": "星潮",
+      "cost": 2,
+      "a": 3,
+      "b": 0,
+      "art": "star",
+      "text": "施压 3。若前一张提供屏障，再加 2。"
+    },
+    "reef": {
+      "name": "暗礁",
+      "cost": 1,
+      "a": 1,
+      "b": 1,
+      "art": "reef",
+      "text": "施压 1，屏障 1。退潮时屏障再加 2。"
+    }
+  }
+}
+</script>
+<script>
+const $=id=>document.getElementById(id)
+const conf=JSON.parse($('config').textContent),cards=conf.cards,tides=['涨潮','平潮','退潮']
+function shuffle(a,side){
+ for(let i=a.length-1;i>0;i--){
+  side.seed=(Math.imul(1664525,side.seed)+1013904223)>>>0
+  const j=Math.floor((i+1)*side.seed/4294967296)
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function side(seed){const s={seed,hp:conf.health,energy:3,deck:[],hand:[],used:[]};s.deck=shuffle([...conf.deck],s);draw(s);return s}
+function draw(s){
+ while(s.hand.length<conf.handSize){
+  if(!s.deck.length){if(!s.used.length)throw Error('牌库状态异常');s.deck=shuffle(s.used.splice(0),s)}
+  s.hand.push(s.deck.pop())
+ }
+}
+function initial(index){
+ const scene=conf.scenes[index]
+ return {index,round:1,tide:scene.tide,me:side(scene.seed),ai:side(scene.seed+1807),over:'',log:[]}
+}
+function evaluate(ids,tide){
+ let a=0,b=0,cost=0,heal=0,extra=0
+ ids.forEach((id,i)=>{
+  const card=cards[id],prior=ids[i-1]
+  cost+=card.cost;a+=card.a;b+=card.b
+  if(id==='sail'&&i===1)a+=2
+  if(prior==='bell')a+=3
+  if(id==='star'&&cards[prior]?.b>0)a+=2
+  if(id==='rain')heal+=3
+  if(id==='kite')extra++
+  if(id==='reef'&&tide===2)b+=2
+ })
+ return {a,b,cost,heal,extra}
+}
+function legal(s,positions){
+ return Array.isArray(positions)&&positions.length<=2&&new Set(positions).size===positions.length&&positions.every(i=>Number.isInteger(i)&&i>=0&&i<s.hand.length)&&positions.reduce((t,i)=>t+cards[s.hand[i]].cost,0)<=s.energy
+}
+function plan(state){
+ const s=state.ai,options=[[]]
+ for(let i=0;i<s.hand.length;i++){
+  options.push([i])
+  for(let j=0;j<s.hand.length;j++)if(i!==j&&legal(s,[i,j]))options.push([i,j])
+ }
+ let best=[],top=-Infinity
+ for(const ids of options){
+  const x=evaluate(ids.map(i=>s.hand[i]),state.tide)
+  const score=x.a*10+Math.min(x.b,4)*(s.hp<=8?10:6)+Math.min(conf.health-s.hp,x.heal)*9+x.extra*4
+  if(score>top){best=ids;top=score}
+ }
+ return best
+}
+function outcome(round,m,o){
+ if(m>0&&o>0&&round<conf.roundLimit)return ''
+ return m===o?'平局':m>o?'你赢了':'赤岸获胜'
+}
+function resolve(m,o,M,O,round){
+ const hitM=Math.max(0,O.a-M.b),hitO=Math.max(0,M.a-O.b)
+ const left=Math.max(0,Math.min(conf.health,m+M.heal)-hitM),right=Math.max(0,Math.min(conf.health,o+O.heal)-hitO)
+ return {hitM,hitO,left,right,end:outcome(round,left,right)}
+}
+function spend(s,ids,e,hp){
+ const keep=[];s.hand.forEach((id,i)=>{if(ids.includes(i))s.used.push(id);else keep.push(id)})
+ s.hand=keep;s.hp=hp;s.energy=3+e.extra;draw(s)
+}
+function turn(state,moves){
+ if(state.over||!legal(state.me,moves))return false
+ const opp=plan(state),self=moves.map(i=>state.me.hand[i]),foe=opp.map(i=>state.ai.hand[i])
+ const M=evaluate(self,state.tide),O=evaluate(foe,state.tide)
+ const result=resolve(state.me.hp,state.ai.hp,M,O,state.round)
+ state.log.push({round:state.round,tide:state.tide,hand:[...state.me.hand],moves:[...moves],self,foe,M,O,...result})
+ spend(state.me,moves,M,result.left);spend(state.ai,opp,O,result.right);state.over=result.end
+ if(!state.over){state.round++;state.tide=(state.tide+1)%3}
+ return true
+}
+// UI
+const shapes={
+ sail:'<path d="M35 85H142L121 101H56Z" fill="#4a2730"/><path d="M81 16V86" stroke="#342a32" stroke-width="4"/><path d="M77 22L43 78H77Z" fill="#e46135"/><path d="M86 20Q125 48 131 80L86 75Z" fill="#fff3cf"/><path d="M99 38L95 69L120 72Z" fill="#fbbe76"/>',
+ wall:'<path d="M29 101H143L134 76H126V38H135V22H119V30H105V22H88V38H96V53H71V38H78V22H62V30H50V22H32V38H41V76Z" fill="#353f4a"/><path fill="#dda25f" d="M59 42H66V55H59ZM108 42H114V55H108ZM74 98V78Q84 60 95 78V98Z"/><path d="M29 84L141 84M50 64H119" stroke="#da9264" stroke-width="3" opacity=".7"/>',
+ beam:'<path d="M85 35L0 10V64ZM91 35L180 4V70Z" fill="#ffdda1" opacity=".72"/><path d="M63 103L76 40H102L114 103Z" fill="#292c41"/><path d="M72 61H106L109 74H69Z" fill="#de543b"/><path d="M66 29L89 12L111 29Z" fill="#39283b"/><rect x="76" y="29" width="26" height="13" fill="#fff3c0"/>',
+ bell:'<path d="M92 0V25M40 20Q86 40 140 18" fill="none" stroke="#164452" stroke-width="4"/><circle cx="90" cy="85" r="10" fill="#bc6233"/><path fill="#ffbd51" stroke="#773d26" stroke-width="3" d="M54 83Q66 72 65 56A25 25 0 0 1 115 56Q114 72 126 83Z"/><path d="M77 57Q76 44 88 42M49 41L40 33M130 41L139 33" fill="none" stroke="#fff3b3" stroke-width="5" stroke-linecap="round"/>',
+ rain:'<path fill="#fce7bc" d="M46 57C21 51 43 22 62 30C70 3 108 7 112 29C143 20 153 57 127 57Z"/><path stroke="#f3d485" stroke-width="4" stroke-linecap="round" d="M55 66L48 82M77 63L68 89M100 64L91 81M120 66L111 89"/>',
+ oar:'<g fill="#ffd798" stroke="#663b32" stroke-width="2"><path d="M39 15L56 20L64 39L134 92L128 98L56 45L38 40Z"/><path d="M141 15L124 20L116 39L46 92L52 98L124 45L142 40Z"/></g><circle cx="90" cy="63" r="8" fill="#c45436"/>',
+ kite:'<path d="M88 71Q117 85 96 93T131 115" fill="none" stroke="#3c393b" stroke-width="2"/><path d="M51 38L85 8L123 33L88 77Z" fill="#e24e30"/><path d="M51 38L85 8L88 77L123 33Z" fill="#fff4c6"/><path d="M85 8L88 77M51 38L123 33" stroke="#5c3440" stroke-width="2"/>',
+ fog:'<path d="M15 86L52 43L78 67L103 22L165 89Z" fill="#213d54"/><path stroke="#f9e7c1" d="M18 44H72M80 48H137M32 61H101M82 75H163M14 85H112" stroke-width="8" stroke-linecap="round" opacity=".8"/>',
+ star:'<path d="M90 5L99 40L135 49L99 56L90 94L81 56L45 49L81 40Z" fill="#ffdd83"/><path d="M90 28L95 45L109 49L94 52L90 70L85 53L70 49L85 45Z" fill="white"/><circle cx="128" cy="23" r="4" fill="#fff2da"/>',
+ reef:'<path fill="#2a4243" d="M14 95L54 42L86 92L104 70L115 79L130 55L172 102Z"/><path fill="#d88961" d="M38 70L54 42L73 72L56 60ZM117 78L130 55L149 77L131 68Z"/>'
+}
+function picture(id){
+ const palettes={sail:['#6eafb2','#ffcc75'],wall:['#da8d66','#f9c77f'],beam:['#a45e53','#ffbb66'],bell:['#43909c','#ffdf9e'],rain:['#618c9f','#bdd9d6'],oar:['#e39062','#ffdd8f'],kite:['#88bdb0','#f3d493'],fog:['#6194a9','#c6d7d2'],star:['#365274','#789daf'],reef:['#b86d52','#fdc47a']}
+ const [sky,sun]=palettes[id]
+ return '<svg viewBox="0 0 180 114" aria-hidden="true"><rect width="180" height="114" fill="'+sky+'"/><circle cx="90" cy="65" r="46" fill="'+sun+'" opacity=".84"/><path d="M0 78Q33 65 57 82T123 83T180 77V114H0Z" fill="#226273"/>'+shapes[id]+'<path d="M0 99Q16 88 55 100T124 101T180 97V114H0Z" fill="#0f4154"/><path d="M0 103Q21 93 50 103M73 108H112M143 101L177 105" stroke="#91cfbd" stroke-width="2" fill="none"/></svg>'
+}
+let game=initial(0),selected=[],at=-1,desired=0
+const names=ids=>ids.map(id=>cards[id].name).join(' → ')||'留手'
+const display=(id,value)=>$(id).textContent=value
+function pick(i){
+ if(game.over)return
+ const here=selected.indexOf(i),next=here<0?[...selected,i]:selected.filter(j=>j!==i)
+ if(!legal(game.me,next)){display('result',next.length>2?'每轮最多两张，请先撤回。':'能量不足，请换一张牌。');return}
+ selected=next;display('result','已更新出牌顺序，结算前可以撤回。');renderChoices()
+}
+function renderChoices(){
+ const ids=selected.map(i=>game.me.hand[i]),mine=evaluate(ids,game.tide)
+ display('power','能量 '+(game.me.energy-mine.cost)+' / '+game.me.energy)
+ document.querySelectorAll('.card').forEach((b,i)=>{
+  const on=selected.includes(i)
+  b.setAttribute('aria-pressed',String(on));b.disabled=!!game.over
+  b.querySelector('.order').textContent=on?'第 '+(selected.indexOf(i)+1)+' 张':''
+  b.querySelector('.order').hidden=!on
+ })
+ $('undo').disabled=$('clear').disabled=!selected.length||!!game.over
+ display('commit',game.over?'再来一局':selected.length?'结算本轮':'空过本轮')
+ display('combo',game.over|| (selected.length?names(ids):'选择手牌，预览本轮结果'))
+ if(game.over){display('estimate','灯火 '+game.me.hp+' ∶ '+game.ai.hp+'　可在下方回看每一轮。');return}
+ const enemy=evaluate(plan(game).map(i=>game.ai.hand[i]),game.tide)
+ const {left,right}=resolve(game.me.hp,game.ai.hp,mine,enemy,game.round)
+ display('estimate','施压 '+mine.a+'　屏障 '+mine.b+(mine.heal?'　恢复 '+mine.heal:'')+'　预计灯火 '+left+' ∶ '+right)
+}
+function review(){
+ $('prev').disabled=at<=0;$('next').disabled=at>=game.log.length-1;$('export').disabled=!game.log.length
+ const l=game.log[at]
+ display('replay',l?'第 '+l.round+' 轮 · '+tides[l.tide]+'　你打出「'+names(l.self)+'」，施压 '+l.M.a+' / 屏障 '+l.M.b+'。对手打出「'+names(l.foe)+'」，施压 '+l.O.a+' / 屏障 '+l.O.b+'。结算后 '+l.left+' ∶ '+l.right+'。':'结算第一轮后可查看。')
+}
+function render(){
+ for(const [k,bar,who] of [['mine','mbar',game.me],['other','obar',game.ai]]){
+  display(k,who.hp+' / '+conf.health);$(bar).style.width=(100*who.hp/conf.health)+'%'
+ }
+ display('weather','第 '+game.round+' 轮 · '+tides[game.tide])
+ const ids=plan(game).map(i=>game.ai.hand[i]),enemy=evaluate(ids,game.tide)
+ $('omen').innerHTML=game.over?'本局结束 · <strong>'+game.over+'</strong>':'对手预告　<strong>'+names(ids)+'</strong>　施压 '+enemy.a+' · 屏障 '+enemy.b+(enemy.heal?' · 恢复 '+enemy.heal:'')
+ $('hand').replaceChildren()
+ game.me.hand.forEach((id,i)=>{
+  const b=document.createElement('button'),c=cards[id];b.className='card';b.id='c'+i
+  b.innerHTML=picture(c.art)+'<span class="cost">'+c.cost+'</span><span class="order" hidden></span><b>'+c.name+'</b><p>'+c.text+'</p>'
+  b.setAttribute('aria-label','第'+(i+1)+'张 '+c.name+'，费用'+c.cost+'。'+c.text);b.onclick=()=>pick(i);$('hand').append(b)
+ })
+ $('hand').hidden=!!game.over;$('hand').style.display=game.over?'none':'grid'
+ document.querySelector('.powers').style.display=game.over?'none':'flex'
+ const l=game.log.at(-1)
+ $('result').className=game.over?'over':''
+ display('result',game.over?(game.me.hp&&game.ai.hp?'十轮结束 · ':'灯塔熄灭 · ')+game.over:l?'上一轮　你打出「'+names(l.self)+'」，对手打出「'+names(l.foe)+'」。双方灯火 '+l.left+' ∶ '+l.right+'。':'先读对手的计划。屏障只保留一轮，先后顺序会改变牌效。')
+ display('deck','牌库 '+game.me.deck.length+'　弃牌 '+game.me.used.length+'　/　海域种子 '+conf.scenes[game.index].seed)
+ display('logtitle','回合记录（'+game.log.length+'）')
+ $('history').innerHTML=game.log.map(l=>'<li>你：'+names(l.self)+'　对手：'+names(l.foe)+'　'+l.left+' ∶ '+l.right+'</li>').join('')
+ at=game.log.length-1;review();renderChoices()
+}
+function reset(i){
+ game=initial(i);selected=[];$('scene').selectedIndex=i;$('log').open=false;render()
+}
+function requestReset(i){
+ desired=i;$('scene').selectedIndex=game.index
+ if((game.log.length||selected.length)&&!game.over)$('confirm').showModal()
+ else reset(i)
+}
+function submit(){
+ if(game.over){reset(game.index);return}
+ if(!turn(game,selected))return
+ selected=[];render()
+}
+$('scene').onchange=e=>requestReset(+e.target.value)
+$('reset').onclick=()=>requestReset(game.index)
+$('new').onclick=()=>{$('confirm').close();reset(desired)}
+$('cancel').onclick=()=>$('confirm').close()
+$('commit').onclick=submit
+$('undo').onclick=()=>{selected.pop();renderChoices();display('result','已撤回最后一张。')}
+$('clear').onclick=()=>{selected=[];renderChoices();display('result','已清空选择。')}
+$('help').onclick=()=>{$('rules').open=true;$('rules').scrollIntoView({block:'center'});$('rules').querySelector('summary').focus()}
+$('prev').onclick=()=>{if(at>0)at--;review()};$('next').onclick=()=>{if(at+1<game.log.length)at++;review()}
+$('export').onclick=()=>{
+ const a=document.createElement('a'),data=JSON.stringify({format:1,scene:game.index,seed:conf.scenes[game.index].seed,rounds:game.log},null,2)
+ const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.href=url;a.download='fog-harbor-'+conf.scenes[game.index].seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||$('confirm').open||game.over)return
+ if(e.target.closest('select,input,summary'))return
+ if(/^[1-5]$/.test(e.key)){e.preventDefault();pick(+e.key-1)}
+ if(e.key==='Backspace'){e.preventDefault();$('undo').click()}
+ if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();submit()}
+})
+render()
+</script></html>

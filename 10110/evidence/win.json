@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "scene": 0,
+  "seed": 1183,
+  "rounds": [
+    {
+      "round": 1,
+      "tide": 0,
+      "hand": [
+        "wall",
+        "star",
+        "beam",
+        "oar",
+        "rain"
+      ],
+      "moves": [
+        0,
+        1
+      ],
+      "self": [
+        "wall",
+        "star"
+      ],
+      "foe": [
+        "bell",
+        "oar"
+      ],
+      "M": {
+        "a": 5,
+        "b": 3,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "O": {
+        "a": 6,
+        "b": 3,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "hitM": 3,
+      "hitO": 2,
+      "left": 15,
+      "right": 16,
+      "end": ""
+    },
+    {
+      "round": 2,
+      "tide": 1,
+      "hand": [
+        "beam",
+        "oar",
+        "rain",
+        "wall",
+        "beam"
+      ],
+      "moves": [
+        0
+      ],
+      "self": [
+        "beam"
+      ],
+      "foe": [
+        "kite",
+        "beam"
+      ],
+      "M": {
+        "a": 6,
+        "b": 0,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "O": {
+        "a": 7,
+        "b": 0,
+        "cost": 3,
+        "heal": 0,
+        "extra": 1
+      },
+      "hitM": 7,
+      "hitO": 6,
+      "left": 8,
+      "right": 10,
+      "end": ""
+    },
+    {
+      "round": 3,
+      "tide": 2,
+      "hand": [
+        "oar",
+        "rain",
+        "wall",
+        "beam",
+        "bell"
+      ],
+      "moves": [
+        4,
+        0
+      ],
+      "self": [
+        "bell",
+        "oar"
+      ],
+      "foe": [
+        "oar",
+        "sail"
+      ],
+      "M": {
+        "a": 6,
+        "b": 3,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "O": {
+        "a": 7,
+        "b": 2,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "hitM": 4,
+      "hitO": 4,
+      "left": 4,
+      "right": 6,
+      "end": ""
+    },
+    {
+      "round": 4,
+      "tide": 0,
+      "hand": [
+        "rain",
+        "wall",
+        "beam",
+        "bell",
+        "sail"
+      ],
+      "moves": [
+        0,
+        1
+      ],
+      "self": [
+        "rain",
+        "wall"
+      ],
+      "foe": [
+        "bell",
+        "wall"
+      ],
+      "M": {
+        "a": 0,
+        "b": 4,
+        "cost": 3,
+        "heal": 3,
+        "extra": 0
+      },
+      "O": {
+        "a": 3,
+        "b": 4,
+        "cost": 2,
+        "heal": 0,
+        "extra": 0
+      },
+      "hitM": 0,
+      "hitO": 0,
+      "left": 7,
+      "right": 6,
+      "end": ""
+    },
+    {
+      "round": 5,
+      "tide": 1,
+      "hand": [
+        "beam",
+        "bell",
+        "sail",
+        "kite",
+        "fog"
+      ],
+      "moves": [
+        1,
+        2
+      ],
+      "self": [
+        "bell",
+        "sail"
+      ],
+      "foe": [
+        "wall",
+        "star"
+      ],
+      "M": {
+        "a": 7,
+        "b": 1,
+        "cost": 2,
+        "heal": 0,
+        "extra": 0
+      },
+      "O": {
+        "a": 5,
+        "b": 3,
+        "cost": 3,
+        "heal": 0,
+        "extra": 0
+      },
+      "hitM": 4,
+      "hitO": 4,
+      "left": 3,
+      "right": 2,
+      "end": ""
+    },
+    {
+      "round": 6,
+      "tide": 2,
+      "hand": [
+        "beam",
+        "kite",
+        "fog",
+        "sail",
+        "reef"
+      ],
+      "moves": [
+        4,
+        3
+      ],
+      "self": [
+        "reef",
+        "sail"
+      ],
+      "foe": [
+        "reef",
+        "sail"
+      ],
+      "M": {
+        "a": 5,
+        "b": 3,
+        "cost": 2,
+        "heal": 0,
+        "extra": 0
+      },
+      "O": {
+        "a": 5,
+        "b": 3,
+        "cost": 2,
+        "heal": 0,
+        "extra": 0
+      },
+      "hitM": 2,
+      "hitO": 2,
+      "left": 1,
+      "right": 0,
+      "end": "你赢了"
+    }
+  ]
+}
